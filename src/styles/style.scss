@@ -1,0 +1,32 @@
+@use "./custom/main";
+@use "@faz/dv-globals/scss/dv-globals.scss" as *;
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+#mental-load-bubble {
+  font-family: $sans, Helvetica, Arial, sans-serif;
+  max-width: 1280px;
+  text-align: center;
+  margin: 0 auto;
+  background-color: var(--dv-white);
+  color: var(--dv-black);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+h2 {
+  text-align: center;
+  margin-top: 0;
+  font-family: $sans, Helvetica, Arial, sans-serif;
+  font-size: 24px;
+  margin-bottom: 0;
+}
+
+p {
+  text-align: center;
+  font-family: $sans, Helvetica, Arial, sans-serif;
+}

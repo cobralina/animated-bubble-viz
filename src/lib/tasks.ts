@@ -1,0 +1,167 @@
+export const tasks = [
+  {
+    id: 1,
+    label: "Kita: Bastel-nachmittag",
+    subs: [
+      ["Termin in Kalender eintragen", "Partner informieren"],
+      ["Material prüfen", "Material besorgen"],
+      "Logistik organisieren",
+      ["Material einpacken", "Termin wahrnehmen"],
+    ],
+  },
+  {
+    id: 2,
+    label: "Kinderarzt: Impfung",
+    subs: [
+      "Termin mit Praxis machen",
+      ["Kalender abgleichen", "Mit Partner abstimmen"],
+      "Unterlagen zusammensuchen",
+      "Logistik organisieren",
+      ["Impfausweis einpacken", "Krankenkassen-karte einpacken", "Termin wahrnehmen"],
+    ],
+  },
+  {
+    id: 3,
+    label: "Essen kochen",
+    subs: [
+      "Essensplan festlegen",
+      ["Vorräte checken", "Einkaufsliste erstellen", "Einkaufen oder Lieferung organisieren", "Einkäufe einräumen"],
+      ["Tisch decken", "Kochen", "Tisch abräumen", "Küche aufräumen"],
+      "Reste verplanen",
+    ],
+  },
+  {
+    id: 4,
+    label: "Kinder-kleidung passt nicht mehr",
+    subs: [
+      "Bedarf prüfen",
+      "Größe ermitteln",
+      ["Online-Shopping: Recherche", "Preise vergleichen"],
+      "Bestellen",
+      "Anprobe mit Kind",
+      "Retoure vorbereiten",
+      ["neue Kleidung waschen", "neue Kleidung einräumen"],
+    ],
+  },
+  {
+    id: 5,
+    label: "Familien-kalender: Einladung steht an",
+    subs: [
+      ["Kalender abgleichen", "Mit Partner abstimmen"],
+      "Einladung beantworten",
+      ["Geschenk besorgen", "Geschenk verpacken", "ggfs. Karte schreiben"],
+      "Logistik organisieren",
+      ["Geschenk einpacken", "alle Familien-mitglieder einpacken", "Einladung wahrnehmen"],
+    ],
+  },
+  {
+    id: 6,
+    label: "Kinder-geburtstag",
+    subs: [
+      ["Kalender abgleichen", "Mit Partner abstimmen", "Mit anderen Eltern abstimmen", "Datum festlegen"],
+      ["Gästeliste machen", "Einladungen schreiben", "Einladungen verschicken", "Rückmeldungen einsammeln"],
+      ["Programm planen", "Spiele vorbereiten", "ggfs. Schlechtwetter-Plan überlegen", "ggfs. Logistik planen"],
+      ["Essen und Trinken planen", "Einkaufsliste erstellen", "Einkaufen", "Kuchen backen", "Essen vorbereiten"],
+      ["Mitgebsel besorgen", "Mitgebsel verpacken"],
+      [
+        "Party durchführen",
+        "Aufsicht Kinder",
+        "Spiele anleiten",
+        "Essen servieren",
+        "ggfs. Logistik",
+        "Fotografieren",
+        "Mitgebsel verteilen",
+      ],
+      ["Aufräumen", "Bedanken", "Fotos verschicken"],
+    ],
+  },
+  {
+    id: 7,
+    label: "Elternabend steht an",
+    subs: [
+      ["Kalender abgleichen", "Mit Partner abstimmen", "Termin in Kalender eintragen"],
+      "Kinderbetreuung organisieren",
+      "Fragen sammeln",
+      ["Termin wahrnehmen", "Notizen machen"],
+      ["Notizen mit Partner teilen", "Aufgaben verteilen"],
+    ],
+  },
+  {
+    id: 8,
+    label: "Wäsche waschen",
+    subs: ["Wäsche sortieren", ["Wäsche waschen", "Trocknen", "Falten"], "in Schrank einräumen"],
+  },
+  {
+    id: 9,
+    label: "Krankes Kind",
+    subs: [
+      ["Symptome checken", "Temperatur messen"],
+      ["Schule od. Kita abmelden", "Arbeit informieren", "Betreuung absprechen"],
+      "Medikamente / Tees / ggfs. Schonkost organisieren",
+      ["Arzt kontaktieren (wenn nötig)", "Arztbesuch", "Apotheke"],
+    ],
+  },
+  {
+    id: 10,
+    label: "Behörden: Anträge stellen",
+    subs: [
+      "Fristen prüfen",
+      ["Unterlagen sammeln", "Formulare ausfüllen", "Rückfragen klären"],
+      "Dokumente scannen",
+      "Abschicken (online oder Brief)",
+      "Nachhalten: Wiedervorlage im Kalender",
+    ],
+  },
+  {
+    id: 11,
+    label: "Wochenend-planung",
+    subs: [
+      "Wetter checken",
+      "Ideen sammeln (drinnen / draußen)",
+      ["Budget prüfen", "Anfahrt prüfen", "Tickets organisieren (falls nötig)"],
+      "Snacks, Getränke usw. packen",
+      "Garderobe klären (bei Outdoor-aktivitäten)",
+      "Plan B festlegen",
+    ],
+  },
+  {
+    id: 12,
+    label: "Wochen-einkauf",
+    subs: [
+      "Essensplan festlegen",
+      ["Vorräte checken", "Einkaufsliste schreiben", "ggfs. Angebote prüfen"],
+      ["Zeitpunkt planen", "Einkaufen oder bestellen"],
+      "Einräumen",
+    ],
+  },
+  {
+    id: 13,
+    label: "Ausmisten",
+    subs: [
+      "Ziel festlegen (z.B. Kleidung)",
+      ["Kisten oder Beutel bereitstellen", "In Kategorien sortieren"],
+      ["Behalten, spenden, entsorgen, entscheiden", "Spendenstelle oder Abholung organisieren", "ggfs. Abtransport"],
+      "Neu einsortieren bzw. umräumen",
+    ],
+  },
+  {
+    id: 14,
+    label: "Urlaubs-planung",
+    subs: [
+      ["Zeitfenster im Kalender finden", "Abstimmung mit Partner", "Schulferien berücksichtigen", "Urlaub beantragen"],
+      ["Budget grob festlegen", "Reiseziele sammeln"],
+      ["Unterkunft recherchieren", "Anreise-optionen prüfen", "Abstimmung mit Partner", "Buchen"],
+      ["Packliste anlegen", "Dokumente prüfen (Ausweise / Versicherung)", "ggfs. Betreuung Haustiere organisieren"],
+      ["Ausflüge im Urlaub planen", "Weitere Buchungen (z.B. Mietwagen"],
+    ],
+  },
+  {
+    id: 15,
+    label: "Fahrrad reparieren",
+    subs: [
+      "Problem identifizieren",
+      ["Ersatzteil klären", "Werkzeug checken", "Reparieren", "ggfs. Werkstatt-termin vereinbaren"],
+      ["Fahrrad von Werkstatt abholen", "Testfahrt und Check"],
+    ],
+  },
+];

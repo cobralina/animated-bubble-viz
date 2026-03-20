@@ -1,0 +1,29 @@
+{
+  "name": "mental-load-bubble-tasks-ki",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "production": "vite build",
+    "release": "vite build",
+    "test": "vite build --mode test",
+    "stage": "vite build --mode stage",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@faz/dv-globals": "*",
+    "d3": "^7.9.0",
+    "sass": "*"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "*",
+    "sass": "*",
+    "svelte": "*",
+    "svelte-check": "*",
+    "tslib": "*",
+    "typescript": "*",
+    "vite": "*"
+  }
+}

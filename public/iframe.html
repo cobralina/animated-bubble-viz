@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>mental load bubble iframe</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <iframe
+      id="mental-load-bubble-iframe"
+      style="width: 100%; border: 0"
+      title="mental load bubble"
+      src="%VITE_APP_BASE_URL%/index.html"
+    ></iframe>
+    <script>
+      (() => {
+        const MESSAGE_TYPE = "vite-iframe-resize-mental-load-bubble";
+        const MIN_HEIGHT = 120;
+        const init = () => {
+          const iframe = document.getElementById("mental-load-bubble-iframe");
+          if (!iframe) {
+            setTimeout(init, 50);
+            return;
+          }
+          const applyHeight = (value) => {
+            if (typeof value !== "number" || Number.isNaN(value)) return;
+            iframe.style.height = `${Math.max(value, MIN_HEIGHT)}px`;
+            console.log("Height set:", iframe.style.height);
+          };
+          window.addEventListener("message", (event) => {
+            console.log("Message received:", event.origin, event.data);
+            if (!event?.data || event.data.type !== MESSAGE_TYPE) return;
+            applyHeight(event.data.height);
+          });
+        };
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", init);
+        } else {
+          init();
+        }
+      })();
+    </script>
+  </body>
+</html>

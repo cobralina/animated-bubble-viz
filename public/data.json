@@ -1,0 +1,34 @@
+[
+  {
+    "sex": "m",
+    "parent_status": "parent",
+    "paid_min": 215,
+    "unpaid_min": 185,
+    "personal_care_min": 645,
+    "leisure_min": 297
+  },
+  {
+    "sex": "f",
+    "parent_status": "parent",
+    "paid_min": 158,
+    "unpaid_min": 267,
+    "personal_care_min": 659,
+    "leisure_min": 282
+  },
+  {
+    "sex": "m",
+    "parent_status": "non_parent",
+    "paid_min": 167,
+    "unpaid_min": 160,
+    "personal_care_min": 665,
+    "leisure_min": 396
+  },
+  {
+    "sex": "f",
+    "parent_status": "non_parent",
+    "paid_min": 118,
+    "unpaid_min": 218,
+    "personal_care_min": 680,
+    "leisure_min": 382
+  }
+]

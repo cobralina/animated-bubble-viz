@@ -1,0 +1,227 @@
+@use "@faz/dv-globals/scss/dv-globals.scss" as *;
+
+$bp-mobile: 768px;
+
+.mental-load-viz {
+  // timing tokens (easy to tweak globally)
+  --viz-fade-duration: 350ms;
+  --viz-link-in-duration: 520ms;
+  --viz-pop-in-duration: 620ms;
+  --viz-pop-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  position: relative;
+  width: 100%;
+  overflow: visible;
+  padding: 20px;
+  @media screen and (max-width: $bp-mobile) {
+    padding: 0;
+    .main-label {
+      font-size: 13px;
+    }
+  }
+
+  svg {
+    display: block;
+    overflow: visible;
+
+    // container fade-in
+    opacity: 0;
+    transition: opacity var(--viz-fade-duration) ease;
+    will-change: opacity;
+  }
+
+  &.is-visible {
+    svg {
+      opacity: 1;
+    }
+  }
+
+  // Lines
+  .connection-line {
+    stroke-linecap: round;
+  }
+
+  // Link intro (opacity only)
+  .link-anim {
+    opacity: 0;
+  }
+
+  &.is-intro {
+    .link-anim {
+      animation: linkIn var(--viz-link-in-duration) ease forwards;
+      animation-delay: var(--delay);
+    }
+
+    .node-anim {
+      opacity: 0;
+      transform: scale(0.55);
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: popIn var(--dur, var(--viz-pop-in-duration)) var(--viz-pop-ease) forwards;
+      animation-delay: var(--delay);
+      will-change: transform, opacity;
+    }
+  }
+
+  // default state outside intro
+  .node-anim {
+    opacity: 1;
+  }
+
+  // Labels
+  .main-label {
+    font-family: $sans, Helvetica, Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 5px;
+    text-align: center;
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1.2;
+
+    // "word-wrap" is legacy name; keep behavior modern:
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  // Subnodes hover
+  .sub-task {
+    circle {
+      cursor: pointer;
+      pointer-events: auto;
+      transition: opacity 200ms ease;
+
+      &:hover {
+        fill: #f34a4a;
+      }
+    }
+  }
+
+  // Tooltip
+  .tooltip {
+    position: fixed;
+    z-index: 500;
+    pointer-events: none;
+    width: 100px;
+    height: 100px;
+    aspect-ratio: 1 / 1;
+    border-radius: 100px;
+    font-size: 14px;
+    text-align: center;
+    font-family: $sans, Helvetica, Arial, sans-serif;
+    background: #f34a4a;
+    color: #fff;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    display: grid;
+    place-items: center;
+    opacity: 0.95;
+
+    padding: 5px;
+
+    text-align: center;
+    line-height: 1.15;
+  }
+
+  .tooltip-connector {
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    svg {
+      transition: none;
+    }
+
+    &.is-intro {
+      .node-anim,
+      .link-anim {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+    }
+  }
+}
+
+// keyframes (global)
+@keyframes linkIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Tour-Highlight */
+.sub-task circle.tour-highlight {
+  fill: #f34a4a;
+}
+
+/* Kleines Info-Panel (nicht modal) */
+.help-panel {
+  position: absolute;
+  right: calc(50% - 170px);
+  top: 250px;
+  z-index: 1000;
+  width: 300px;
+  padding: 20px;
+  background: rgba(227, 227, 227, 0.94);
+  color: #111;
+  border-radius: 2px;
+  will-change: opacity;
+  @media screen and (max-width: $bp-mobile) {
+    top: 100px;
+  }
+}
+
+.help-text {
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.help-actions {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.help-btn {
+  appearance: none;
+  border: 0;
+  border-radius: 2px;
+  padding: 0 20px;
+  cursor: pointer;
+  height: 40px;
+  background: #212529;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 40px;
+}
+
+.help-btn.help-btn-secondary {
+  background: transparent;
+  color: #111;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+}
